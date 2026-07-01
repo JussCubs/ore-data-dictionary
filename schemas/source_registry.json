@@ -1,0 +1,156 @@
+[
+  {
+    "id": "ore-official-site",
+    "name": "ORE official site/app",
+    "url": "https://ore.com",
+    "category": "official-ui",
+    "owner": "Regolith Labs / ORE",
+    "data": "Mining app, staking app, protocol docs, live UI stats, announcements.",
+    "cadence": "UI updates near realtime from app-side RPC/API calls.",
+    "history": "Current state first; use API/on-chain sources for backfills.",
+    "limitations": "UI labels can move faster than public endpoint docs; scrape sparingly and prefer underlying APIs."
+  },
+  {
+    "id": "ore-supply-api",
+    "name": "api.ore.supply",
+    "url": "https://api.ore.supply",
+    "category": "official-api",
+    "owner": "ORE",
+    "data": "Round reset events, motherlode hits, buybacks/buywalls, liquidity events, top miner stats, public ORE chat history.",
+    "cadence": "Round/event driven; reset feed updates after round reset, roughly ORE round cadence.",
+    "history": "Paginated event endpoints. Backfill depth is not contractually documented, so archive pages you rely on.",
+    "limitations": "Cloudflare/rate limits; no formal public OpenAPI spec observed; some previously observed endpoints now 404."
+  },
+  {
+    "id": "ore-github",
+    "name": "regolith-labs GitHub",
+    "url": "https://github.com/regolith-labs/ore",
+    "category": "official-code",
+    "owner": "Regolith Labs",
+    "data": "Source, IDL, Rust SDK helpers, account layouts, event structs, constants, program IDs.",
+    "cadence": "Commit driven.",
+    "history": "Git history and releases/crates. Clone by commit for reproducible parsers.",
+    "limitations": "Source describes interfaces; it is not an indexed historical dataset."
+  },
+  {
+    "id": "solana-rpc",
+    "name": "Solana RPC / WebSocket",
+    "url": "https://solana.com/docs/rpc",
+    "category": "onchain-primary",
+    "owner": "Solana RPC providers",
+    "data": "Program accounts, token accounts, signatures, transactions, logs, account subscriptions.",
+    "cadence": "Slot/realtime depending on provider.",
+    "history": "Full history depends on archival provider; public/free RPC usually has limits.",
+    "limitations": "Needs binary decoding from IDL/Rust structs; high-volume backfills should use paid/archive RPC or indexer."
+  },
+  {
+    "id": "helius",
+    "name": "Helius RPC, webhooks, enhanced transactions",
+    "url": "https://www.helius.dev",
+    "category": "onchain-indexer",
+    "owner": "Helius",
+    "data": "RPC, transaction history, raw/enhanced webhooks, token and wallet APIs.",
+    "cadence": "Realtime webhooks or API polling.",
+    "history": "Plan dependent.",
+    "limitations": "Paid usage and rate limits; enhanced parsers may lag new custom program layouts."
+  },
+  {
+    "id": "ore-fyi",
+    "name": "ore.fyi",
+    "url": "https://ore.fyi/",
+    "category": "analytics",
+    "owner": "Community/ORE analytics site",
+    "data": "Live stats and narrative metrics: supply, emissions, staking APY, refinery, mining, motherlode, production cost.",
+    "cadence": "Live site refresh; exact backend cadence not publicly documented.",
+    "history": "Primarily current dashboard; archive snapshots yourself.",
+    "limitations": "Useful for human-readable metrics, but not a formal API contract."
+  },
+  {
+    "id": "blockworks-analytics",
+    "name": "Blockworks Analytics - Ore",
+    "url": "https://blockworks.com/analytics/ore",
+    "category": "analytics",
+    "owner": "Blockworks Research",
+    "data": "Financials, buybacks, token, staking, mining activity, miner behavior, investors/treasury charts.",
+    "cadence": "Dashboard cadence controlled by Blockworks.",
+    "history": "Chart history exposed in dashboard.",
+    "limitations": "Good for research/dashboard use; raw export/API access may require Blockworks product access."
+  },
+  {
+    "id": "dune-ore",
+    "name": "Dune - n2scapital/ore",
+    "url": "https://dune.com/n2scapital/ore",
+    "category": "analytics",
+    "owner": "Dune community dashboard",
+    "data": "SQL-backed on-chain dashboard metrics.",
+    "cadence": "Dune query refresh cadence.",
+    "history": "Dune query result history/backfill if dashboard remains maintained.",
+    "limitations": "Discord mentions said some Dune charts were slow or stale; inspect query freshness before use."
+  },
+  {
+    "id": "ore-stats",
+    "name": "ORE Stats",
+    "url": "https://www.ore-stats.com/portfolio",
+    "category": "community-analytics",
+    "owner": "Community",
+    "data": "Portfolio and miner analytics pages.",
+    "cadence": "Site dependent.",
+    "history": "Unknown.",
+    "limitations": "Community site; validate against on-chain/API before relying on money-sensitive metrics."
+  },
+  {
+    "id": "hawg",
+    "name": "hawg.win miners",
+    "url": "https://hawg.win/miners",
+    "category": "community-analytics",
+    "owner": "Community",
+    "data": "Miner pages and comparative analytics.",
+    "cadence": "Site dependent.",
+    "history": "Unknown.",
+    "limitations": "Community site; no public schema verified."
+  },
+  {
+    "id": "market-screeners",
+    "name": "Market screeners",
+    "url": "https://dexscreener.com/solana/ggadtfbqdgjozz3fp7zrtofgwnrs4e6mczmmd5ni1mxj",
+    "category": "market-data",
+    "owner": "CoinGecko, CoinMarketCap, DexScreener, Birdeye, Jupiter, Pyth",
+    "data": "Price, volume, liquidity, pools, market cap, token metadata, oracle readings.",
+    "cadence": "Provider dependent, often seconds to minutes.",
+    "history": "Provider dependent.",
+    "limitations": "Discord history includes source discrepancies. Never treat one market source as definitive."
+  },
+  {
+    "id": "solscan",
+    "name": "Solscan",
+    "url": "https://solscan.io/token/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+    "category": "explorer",
+    "owner": "Solscan",
+    "data": "Explorer account, token, transaction, holder views.",
+    "cadence": "Indexer dependent.",
+    "history": "Explorer historical transactions/accounts.",
+    "limitations": "Explorer parsers can lag custom layouts after migrations; use RPC/IDL for canonical decoding."
+  },
+  {
+    "id": "refinore",
+    "name": "refinORE",
+    "url": "https://automine.refinore.com",
+    "category": "third-party-miner",
+    "owner": "refinORE",
+    "data": "Automining sessions, strategies, user/miner analytics for refinORE users.",
+    "cadence": "Product database and on-chain polling.",
+    "history": "Private product data plus on-chain history.",
+    "limitations": "Private user data must not be public. Public docs should only describe source type and normalized joins."
+  },
+  {
+    "id": "third-party-miners",
+    "name": "Third-party miners",
+    "url": "https://www.smelted.xyz/",
+    "category": "third-party-miner",
+    "owner": "MineMore, Smelted, Ruby, Accumulana, others",
+    "data": "Automation strategy state, mining runs, user balances/analytics depending on product.",
+    "cadence": "Product dependent.",
+    "history": "Product dependent.",
+    "limitations": "Usually not canonical for protocol-wide data. Treat as product-level overlays on chain/API data."
+  }
+]
